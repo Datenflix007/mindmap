@@ -1,8 +1,8 @@
 # Hält das kostenlose Supabase-Projekt aktiv: Ohne Datenbank-Anfragen pausiert Supabase es nach ca. 7 Tagen.
 # Ruft alle 3 Tage die schreibgeschützte RPC get_session_public mit einem Dummy-Code auf (Antwort: null).
 # Der Publishable Key ist derselbe wie in der config.js und darf öffentlich sein.
-# Hinweis: GitHub deaktiviert geplante Workflows nach 60 Tagen ohne Repo-Aktivität – dann per Mail
-# bzw. unter Actions einmal "Enable workflow" klicken.
+# GitHub deaktiviert geplante Workflows nach 60 Tagen ohne Repo-Aktivität. Damit das nicht passiert,
+# schaltet sich der Workflow bei jedem Lauf per API selbst wieder ein (ohne Commits).
 name: Supabase keepalive
 
 on:
@@ -10,7 +10,8 @@ on:
     - cron: "17 5 */3 * *"
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  actions: write
 
 jobs:
   ping:
@@ -27,3 +28,9 @@ jobs:
             -H "apikey: $SUPABASE_KEY" \
             -H "Content-Type: application/json" \
             -d '{"p_code":"KEEPALIVE"}'
+
+      - name: Workflow aktiv halten (60-Tage-Abschaltung verhindern)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/supabase-keepalive.yml/enable"
