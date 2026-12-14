@@ -1,0 +1,25 @@
+{
+  "format": "mindmap-template",
+  "version": 1,
+  "title": "Unser Schulfest",
+  "branches": [
+    {
+      "title": "Ideen",
+      "color": "#cbed69",
+      "items": [
+        "Flohmarkt",
+        { "text": "Bühnenprogramm", "items": ["Schulband", "Theater-AG"] }
+      ]
+    },
+    { "title": "Aufgaben", "color": "#bfe9ec" },
+    "Offene Fragen"
+  ],
+  "settings": {
+    "root_position": "left",
+    "participants_see_all_groups": false,
+    "participants_can_export": true,
+    "normalization_rules": [
+      { "canonical": "Flohmarkt", "aliases": ["Trödelmarkt", "Basar"] }
+    ]
+  }
+}

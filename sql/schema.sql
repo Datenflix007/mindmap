@@ -1,4 +1,4 @@
--- JenaCraft Collaborative Mindmap · Supabase schema
+-- Kollaborative Mindmap · Supabase schema
 -- Im Supabase SQL Editor vollständig ausführen.
 -- Enthält sichere RPC-Funktionen sowie „Auf Vorlage zurücksetzen“.
 
