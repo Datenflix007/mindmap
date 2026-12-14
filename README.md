@@ -91,7 +91,7 @@ In der Referentenansicht **„Vorlage (JSON) importieren“** wählen. Die Datei
 | `branches[].items` | nein | vorgegebene Einträge: Text (1–240 Zeichen) oder `{ "text", "items" }`, bis 6 Ebenen und 300 Einträge |
 | `settings` | nein | `root_position` (`left`, `right`, `top`, `bottom`, `center`), `root_orientation` (`horizontal`, `vertical`), `participants_can_export`, `participants_see_all_groups`, `participants_can_change_group`, `participants_can_edit`, `participants_can_delete`, `normalization_rules` |
 
-Vorgegebene Einträge erscheinen als Referentenbeiträge. Teilnehmende sehen sie nur, wenn `participants_see_all_groups` auf `true` steht.
+Vorgegebene Einträge erscheinen als Referentenbeiträge. Teilnehmende sehen sie nur, wenn `participants_see_all_groups` auf `true` steht. Unterpunkte können Teilnehmende nicht an sie anhängen, sondern nur an Astköpfe und eigene Knoten.
 
 Das ist etwas anderes als **„JSON-Arbeitsstand importieren“**: Dort wird ein Backup einer früheren Session vollständig wiederhergestellt.
 
