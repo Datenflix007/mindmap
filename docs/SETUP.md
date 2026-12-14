@@ -16,7 +16,7 @@ Das Frontend liegt auf GitHub Pages. Die gemeinsam genutzten Sessiondaten liegen
 ### 2.1 Projekt anlegen
 
 1. Supabase öffnen und ein neues Projekt erstellen.
-2. Projektname z. B. `jenacraft-mindmap`.
+2. Projektname z. B. `kollaborative-mindmap`.
 3. Ein starkes Datenbankpasswort vergeben und sicher speichern.
 4. Warten, bis das Projekt bereit ist.
 
@@ -53,7 +53,7 @@ window.APP_CONFIG = {
 
 ## 3. GitHub Pages veröffentlichen
 
-1. Neues GitHub-Repository anlegen, z. B. `jenacraft-mindmap`.
+1. Neues GitHub-Repository anlegen, z. B. `kollaborative-mindmap`.
 2. Den gesamten Inhalt dieses Ordners in das Repository hochladen.
 3. In GitHub: **Settings → Pages**.
 4. Unter **Build and deployment** als Source **GitHub Actions** auswählen.
@@ -63,7 +63,7 @@ window.APP_CONFIG = {
 Danach erhältst du eine URL wie:
 
 ```text
-https://DEIN-NAME.github.io/jenacraft-mindmap/
+https://DEIN-NAME.github.io/kollaborative-mindmap/
 ```
 
 ---
@@ -80,18 +80,12 @@ Auf der veröffentlichten Page:
 
 öffnen.
 
-Standardmäßig ist vorbereitet:
+Unter **Template** stehen zur Wahl:
 
-**Mindmap-Name:**
+- **Leere Mindmap** (voreingestellt): Titel und Äste selbst eintragen.
+- **JenaCraft · Must Haves / No Gos**: Titel „Must haves und No Gos JenaCraft“ mit den Ästen Must Haves, No Gos, Anmerkung und Gern besuchte Orte.
 
-> Must haves und No Gos JenaCraft
-
-**Äste:**
-
-1. Must Haves
-2. No Gos
-3. Anmerkung
-4. Gern besuchte Orte
+Eigene Vorgaben (Titel, Äste, Farben, Einträge, Einstellungen) lassen sich über **„Vorlage (JSON) importieren“** laden. Das Format steht im [README](../README.md#eigene-vorgaben-als-json-importieren).
 
 Du kannst Titel und Äste vor dem Sessionstart beliebig ändern oder weitere Äste hinzufügen.
 
@@ -179,9 +173,9 @@ Zum Weiterarbeiten erneut **„Session öffnen“** wählen.
 
 In der Referentenansicht gibt es unter **Zurücksetzen** den Button **„Auf Vorlage zurücksetzen“**.
 
-- Alle Gruppenbeiträge der aktuellen Session werden gelöscht.
+- Alle Beiträge der aktuellen Session werden gelöscht, auch vorgegebene Einträge aus einer importierten Vorlage.
 - Bei der Vorlage **JenaCraft · Must Haves / No Gos** werden zusätzlich der Titel und die vier Standardäste wiederhergestellt.
-- Bei einem **eigenen Template** werden nur die Beiträge gelöscht; die selbst definierte Aststruktur bleibt bestehen.
+- Bei **leerer oder importierter Vorlage** werden nur die Beiträge gelöscht; die selbst definierte Aststruktur bleibt bestehen.
 - Die Session wird anschließend wieder geöffnet und `#Collect` zurückgesetzt.
 
 Der Vorgang ist absichtlich durch einen Bestätigungsdialog geschützt und kann nicht rückgängig gemacht werden. Vor einem Reset empfiehlt sich bei Bedarf ein JSON-Export.

@@ -1,11 +1,12 @@
-# JenaCraft Collaborative Mindmap
+# Kollaborative Mindmap
 
-Browserbasierte Gruppen-Mindmap für Workshops. Das Frontend läuft vollständig über **GitHub Pages**; für die gemeinsamen Daten wird ein **Supabase-Projekt** genutzt. Es ist keine lokale IPv4-Adresse, kein eigener Server und keine Installation auf Teilnehmergeräten nötig.
+Browserbasierte Gruppen-Mindmap für Workshops zu beliebigen Themen. Das Frontend läuft vollständig über **GitHub Pages**; für die gemeinsamen Daten wird ein **Supabase-Projekt** genutzt. Es ist keine lokale IPv4-Adresse, kein eigener Server und keine Installation auf Teilnehmergeräten nötig.
 
 ## Enthalten
 
 - Referentenansicht zur Vorbereitung und Session-Erstellung
-- Standardtemplate **„Must haves und No Gos JenaCraft“**
+- Start mit leerer Mindmap, einer eingebauten Vorlage oder eigenen Vorgaben als JSON-Datei
+- Vorlage **„Must haves und No Gos JenaCraft“**
   - Must Haves
   - No Gos
   - Anmerkung
@@ -24,7 +25,7 @@ Browserbasierte Gruppen-Mindmap für Workshops. Das Frontend läuft vollständig
 - Session sperren/öffnen
 - Auswertung pro Gruppe und Ast
 - Export als SVG, JPG, PDF und JSON
-- responsives Klima-Labor-Farbset
+- responsives Farbset
 - keine Namen, E-Mails oder Teilnehmerkonten erforderlich
 
 ## Schnellstart
@@ -62,8 +63,10 @@ Die Gruppennummer ist bewusst eine niederschwellige Workshop-Identität, kein si
 │       ├── config.js
 │       ├── supabase-client.js
 │       ├── common.js
+│       ├── templates.js
 │       ├── participant.js
 │       └── moderator.js
+├── templates/beispiel-vorlage.json
 ├── sql/schema.sql
 ├── docs/SETUP.md
 └── .github/workflows/pages.yml
@@ -74,9 +77,27 @@ Die Gruppennummer ist bewusst eine niederschwellige Workshop-Identität, kein si
 Die Page lädt `@supabase/supabase-js`, `qrcodejs` und `jsPDF` über jsDelivr. Damit müssen die Workshopgeräte lediglich Internetzugriff auf die GitHub Page und diese CDN-Ressourcen haben.
 
 
+## Eigene Vorgaben als JSON importieren
+
+In der Referentenansicht **„Vorlage (JSON) importieren“** wählen. Die Datei füllt das Formular; Titel und Äste lassen sich vor dem Start noch ändern. Ein Muster liegt unter [`templates/beispiel-vorlage.json`](templates/beispiel-vorlage.json).
+
+| Feld | Pflicht | Inhalt |
+|---|---|---|
+| `format`, `version` | ja | `"mindmap-template"`, `1` |
+| `title` | ja | 1–120 Zeichen |
+| `branches` | ja | 1–40 Äste, je ein Text oder `{ "title", "color", "items" }` |
+| `branches[].title` | ja | 1–80 Zeichen |
+| `branches[].color` | nein | `#rrggbb` |
+| `branches[].items` | nein | vorgegebene Einträge: Text (1–240 Zeichen) oder `{ "text", "items" }`, bis 6 Ebenen und 300 Einträge |
+| `settings` | nein | `root_position` (`left`, `right`, `top`, `bottom`, `center`), `root_orientation` (`horizontal`, `vertical`), `participants_can_export`, `participants_see_all_groups`, `participants_can_change_group`, `participants_can_edit`, `participants_can_delete`, `normalization_rules` |
+
+Vorgegebene Einträge erscheinen als Referentenbeiträge. Teilnehmende sehen sie nur, wenn `participants_see_all_groups` auf `true` steht. Unterpunkte können Teilnehmende nicht an sie anhängen, sondern nur an Astköpfe und eigene Knoten.
+
+Das ist etwas anderes als **„JSON-Arbeitsstand importieren“**: Dort wird ein Backup einer früheren Session vollständig wiederhergestellt.
+
 ## Session zurücksetzen
 
-Die Referentenansicht enthält **„Auf Vorlage zurücksetzen“**. Beim JenaCraft-Template werden alle Beiträge gelöscht und Titel sowie Standardäste wiederhergestellt; bei eigenen Templates werden die Beiträge gelöscht und die Aststruktur bleibt erhalten.
+Die Referentenansicht enthält **„Auf Vorlage zurücksetzen“**. Beim JenaCraft-Template werden alle Beiträge gelöscht und Titel sowie Standardäste wiederhergestellt; sonst werden alle Beiträge gelöscht (auch die aus einer importierten Vorlage) und die Aststruktur bleibt erhalten.
 
 ## Session-Lifecycle und temporäre Datenhaltung
 
